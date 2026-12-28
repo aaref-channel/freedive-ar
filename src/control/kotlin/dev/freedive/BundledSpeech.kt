@@ -170,7 +170,8 @@ internal class BundledArabicSpeech(context: Context) : AnswerSpeech {
                 ),
                 maxNumSentences = 1
             )
-            OfflineTts(app.assets, config).also { engine = it }
+            // Absolute file paths: sherpa-onnx refuses to read them when an asset manager is set.
+            OfflineTts(null, config).also { engine = it }
         } catch (error: Throwable) {
             Log.e("ArabicBench", "voice engine failed", error)
             broken = true

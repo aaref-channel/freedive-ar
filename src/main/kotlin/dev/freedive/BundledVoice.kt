@@ -71,7 +71,8 @@ internal object BundledVoice {
                     debug = false
                 )
             )
-            OfflineRecognizer(context.assets, config).also { recognizer = it }
+            // Absolute file paths: sherpa-onnx refuses to read them when an asset manager is set.
+            OfflineRecognizer(null, config).also { recognizer = it }
         } catch (error: Throwable) {
             Log.e("ArabicBench", "recogniser failed", error)
             broken = true
