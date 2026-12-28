@@ -3,6 +3,9 @@ name: Device benchmark
 on:
   workflow_dispatch:
     inputs:
+      ref:
+        description: Commit or branch to measure
+        default: instinct-arabic
       goal:
         description: Goal text for the run
         default: Open_Clock_and_go_to_the_Stopwatch_tab
@@ -22,6 +25,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -33,55 +38,53 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-36" "build-tools;36.0.0" "emulator" \
             "system-images;android-31;google_apis;x86_64" > /dev/null
-      - name: Emulator acceleration
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-      - name: Boot emulator
-        run: |
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd -n bench \
-            -k "system-images;android-31;google_apis;x86_64" -d pixel_6 --force
-          "$ANDROID_HOME/emulator/emulator" -avd bench -no-window -no-audio -no-boot-anim \
-            -no-snapshot -gpu swiftshader_indirect -camera-back none -camera-front none &
-          adb wait-for-device
-          timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 3; done'
-          adb shell wm density 280
-          adb reverse tcp:8080 tcp:8080
-      - name: Build and install
+      - name: Build debug APKs
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleControlDebug assembleControlDebugAndroidTest
-          adb install -r build/outputs/apk/control/debug/*.apk
-          adb install -r build/outputs/apk/androidTest/control/debug/*.apk
-      - name: Start canned endpoint
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
         env:
           BENCH_PLAN: ${{ inputs.plan }}
-        run: |
-          nohup python3 bench/fake_model.py > /tmp/fake.log 2>&1 &
-          sleep 2
-          curl -s http://127.0.0.1:8080/v1/models | head -c 200
-      - name: Run the task
-        run: |
-          adb logcat -c
-          adb shell am instrument -w -r \
-            -e class dev.freedive.AgentDeviceTest \
-            -e agentPort 8080 -e agentModel local-no-inference \
-            -e agentGoal "${{ inputs.goal }}" -e agentExpected "${{ inputs.expected }}" \
-            dev.freedive.control.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/instrument.txt
-          adb logcat -d -s PipPerf:D > /tmp/pip-perf.txt || true
+          GOAL: ${{ inputs.goal }}
+          EXPECTED: ${{ inputs.expected }}
+        with:
+          api-level: 31
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 720x1600 -camera-back none -camera-front none
+          script: |
+            adb shell wm density 280
+            adb reverse tcp:8080 tcp:8080
+            nohup python3 bench/fake_model.py > /tmp/fake.log 2>&1 &
+            sleep 3
+            curl -s http://127.0.0.1:8080/v1/models; echo
+            adb install -r build/outputs/apk/control/debug/*.apk
+            adb install -r build/outputs/apk/androidTest/control/debug/*.apk
+            adb logcat -c
+            adb shell am instrument -w -r \
+              -e class dev.freedive.AgentDeviceTest \
+              -e agentPort 8080 -e agentModel local-no-inference \
+              -e agentQuick false \
+              -e agentGoal "$GOAL" -e agentExpected "$EXPECTED" \
+              dev.freedive.control.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/instrument.txt || true
+            adb logcat -d -s PipPerf:D > /tmp/pip-perf.txt || true
       - name: Numbers
         if: always()
         run: |
-          echo "model calls: $(grep -c '^CALL' /tmp/fake.log || true)"
+          echo "model calls: $(grep -c '^CALL' /tmp/fake.log 2>/dev/null || echo 0)"
           echo "--- PipPerf marks"
-          cat /tmp/pip-perf.txt || true
+          cat /tmp/pip-perf.txt 2>/dev/null || echo none
           echo "--- test result"
-          grep -E "OK \(|FAILURES|INSTRUMENTATION_CODE" /tmp/instrument.txt || true
+          grep -E "OK \(|FAILURES|INSTRUMENTATION_CODE|INSTRUMENTATION_STATUS: (stack|stream)" /tmp/instrument.txt 2>/dev/null | head -20 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bench-logs
+          name: bench-logs-${{ inputs.ref }}
           path: |
             /tmp/fake.log
             /tmp/pip-perf.txt
