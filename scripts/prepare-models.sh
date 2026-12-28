@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Fetch the Arabic speech and recognition engines into the build tree.
 # Everything here is Apache-2.0 / MIT, offline, and needs no account. Pinned by sha256.
+# sherpa-onnx 1.13.8 is deliberate: 2.x dropped the espeak-ng data dir the Piper Arabic voice needs.
 set -euo pipefail
 
-AAR_URL=https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar
-AAR_SHA=1a0408dd0b315e20c2f7a340476c56e5581e923f44e0dc38e9f7750640905efc
+AAR_URL=https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-1.13.8.aar
+AAR_SHA=633c24321e06b1fe79feafa03ea16cbc0f8a286641e2da3559bac91bdb13bd96
 TTS_URL=https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ar_JO-kareem-medium-int8.tar.bz2
 TTS_SHA=215910431bbe8236b77242b19d869a4eda6073e9cd424bec45b6d4a59a790d82
 ASR_SIZE="${ASR_SIZE:-tiny}"
