@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "dev.freedive"
     compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
