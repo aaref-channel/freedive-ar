@@ -107,10 +107,11 @@ internal interface VoiceInput {
 class LocalVoice internal constructor(
     private val message: (Int) -> String,
     private val hasEngine: () -> Boolean = { true },
-    private val openInput: () -> VoiceInput?,
-    // The phone's own engine may exist and still have no Arabic. The shipped engine answers then.
-    private val fallback: (() -> VoiceInput?)? = null
+    private val openInput: () -> VoiceInput?
 ) {
+    /** The phone's own engine may exist and still have no Arabic. The shipped engine answers then. */
+    internal var fallback: (() -> VoiceInput?)? = null
+
     constructor(context: Context) : this(
         context::getString,
         {
@@ -121,9 +122,10 @@ class LocalVoice internal constructor(
             if (Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
                 AndroidVoiceInput(SpeechRecognizer.createOnDeviceSpeechRecognizer(context), context)
             } else BundledVoice.input(context)
-        },
-        { BundledVoice.input(context) }
-    )
+        }
+    ) {
+        fallback = { BundledVoice.input(context) }
+    }
 
     private var active: Utterance? = null
     val isListening: Boolean get() = active != null
