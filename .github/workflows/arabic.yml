@@ -1,0 +1,96 @@
+name: Arabic on a bare device
+
+on:
+  workflow_dispatch:
+    inputs:
+      asr:
+        description: Whisper size for the shipped recogniser (tiny or base)
+        default: tiny
+
+permissions:
+  contents: read
+
+jobs:
+  arabic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" "build-tools;36.0.0" "emulator" \
+            "system-images;android-33;google_apis;x86_64" > /dev/null
+      - name: Prepare Arabic models
+        env:
+          ASR_SIZE: ${{ inputs.asr }}
+        run: bash scripts/prepare-models.sh
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleControlDebug assembleControlDebugAndroidTest
+      - name: Emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || true
+      - name: Speak and hear Arabic with nothing installed
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set +e
+            adb wait-for-device
+            timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 3; done'
+            adb root; sleep 5
+            adb shell setprop persist.sys.locale ar-EG
+            adb reboot
+            adb wait-for-device
+            timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 3; done'
+            echo "locale=$(adb shell getprop persist.sys.locale)"
+            echo "--- speech packages on this device (must show no Arabic data)"
+            adb shell pm list packages | grep -iE "speech|tts|voice" || echo none
+            adb shell settings get secure tts_default_synth
+            adb install -r build/outputs/apk/control/debug/*.apk
+            adb install -r build/outputs/apk/androidTest/control/debug/*.apk
+            adb logcat -c
+            adb shell am instrument -w -e class dev.freedive.ArabicVoiceTest dev.freedive.control.test/androidx.test.runner.AndroidJUnitRunner > /tmp/arabic.txt 2>&1
+            echo "instrument exit: $?"
+            adb logcat -d -s ArabicBench:I > /tmp/arabic-bench.txt
+            echo "--- recognised text"
+            cat /tmp/arabic-bench.txt
+            echo "--- test result"
+            grep -E "OK \(|FAILURES|INSTRUMENTATION_CODE" /tmp/arabic.txt | head -10
+            adb logcat -d > /tmp/arabic-logcat.txt
+            adb shell am start -W -n dev.freedive.control/dev.freedive.ControlActivity
+            sleep 8
+            adb shell screencap -p /sdcard/ar.png
+            adb pull /sdcard/ar.png /tmp/arabic-screen.png
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+            adb pull /sdcard/ui.xml /tmp/arabic-ui.xml >/dev/null 2>&1
+            echo "--- app screen text"
+            grep -oE 'text="[^"]+"' /tmp/arabic-ui.xml 2>/dev/null | head -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arabic-${{ inputs.asr }}
+          path: |
+            /tmp/arabic.txt
+            /tmp/arabic-bench.txt
+            /tmp/arabic-logcat.txt
+            /tmp/arabic-screen.png
+            /tmp/arabic-ui.xml
