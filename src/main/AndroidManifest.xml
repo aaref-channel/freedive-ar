@@ -6,7 +6,7 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
     </queries>
-    <application android:allowBackup="false" android:label="@string/app_name"
+    <application android:allowBackup="false" android:supportsRtl="true" android:label="@string/app_name"
         android:dataExtractionRules="@xml/backup_rules"
         android:fullBackupContent="false"
         android:localeConfig="@xml/locales_config"
