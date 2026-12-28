@@ -1,0 +1,11 @@
+<resources>
+    <string name="pip_backup_title">نسخة احتياطية من الإعدادات</string>
+    <string name="pip_backup_export">صدّر الإعدادات</string>
+    <string name="pip_backup_export_detail">بيحفظ المفاتيح والعبارات وإعدادات الشات في ملف. الموديل ومفتاحه التطبيق مش بيخزنهم، فهتدخلهم تاني بعد ما تعيد التنزيل.</string>
+    <string name="pip_backup_import">استورد الإعدادات</string>
+    <string name="pip_backup_import_detail">بيرجّع نسخة احتياطية فوق الإعدادات الحالية. صلاحية الأكسسبيليتي إعداد في الموبايل ولازم تفعّلها بإيدك تاني.</string>
+    <string name="pip_backup_saved">النسخة اتحفظت.</string>
+    <string name="pip_backup_failed">مقدرتش أحفظ النسخة.</string>
+    <string name="pip_backup_restored">الإعدادات رجعت.</string>
+    <string name="pip_backup_invalid">الملف ده مش نسخة احتياطية من Freedive.</string>
+</resources>
