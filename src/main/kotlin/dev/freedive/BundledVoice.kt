@@ -170,7 +170,7 @@ internal class BundledVoiceInput(private val context: Context) : VoiceInput {
                 val level = sqrt(energy / read)
                 samples.add(buffer, read)
                 elapsed += FRAME_MS
-                listener.level(20.0 * log10((level / 32767.0).coerceAtLeast(1e-7)))
+                listener.level((20.0 * log10((level / 32767.0).coerceAtLeast(1e-7))).toFloat())
                 if (level >= SPEECH_LEVEL) {
                     if (!speech) {
                         speech = true

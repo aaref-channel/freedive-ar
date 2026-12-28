@@ -44,7 +44,8 @@ jobs:
       - name: Prepare Arabic models
         env:
           ASR_SIZE: ${{ inputs.asr }}
-        run: bash scripts/prepare-models.sh
+        run: |
+          if [ -f scripts/prepare-models.sh ]; then bash scripts/prepare-models.sh; else echo "no shipped models on this ref"; fi
       - name: Build debug APKs
         run: |
           chmod +x gradlew
