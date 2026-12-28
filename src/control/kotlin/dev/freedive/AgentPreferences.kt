@@ -11,6 +11,12 @@ internal var Context.classicPlanner: Boolean
         getSharedPreferences("control_options", Context.MODE_PRIVATE).edit { putBoolean("classic_planner", value) }
     }
 
+internal var Context.answerSpeechEnabled: Boolean
+    get() = getSharedPreferences("control_options", Context.MODE_PRIVATE).getBoolean("answer_speech", true)
+    set(value) {
+        getSharedPreferences("control_options", Context.MODE_PRIVATE).edit { putBoolean("answer_speech", value) }
+    }
+
 internal var Context.followUpVoiceEnabled: Boolean
     get() = getSharedPreferences("control_options", Context.MODE_PRIVATE).getBoolean("follow_up_voice", false)
     set(value) {

@@ -75,6 +75,7 @@ class PipSettings : PipSettingsPage() {
     private lateinit var classic: CompoundButton
     private lateinit var followUp: CompoundButton
     private lateinit var interrupt: CompoundButton
+    private lateinit var speech: CompoundButton
     private var refreshing = false
     private var micBlocked = false
     private var displayedModel: ModelSession? = null
@@ -125,6 +126,16 @@ class PipSettings : PipSettingsPage() {
             }.apply {
                 text = itemText(R.string.pip_voice_interrupt, getString(R.string.pip_voice_interrupt_detail))
             }
+            speech = preference(R.id.pip_answer_speech) { }.apply {
+                text = itemText(R.string.pip_answer_speech, getString(R.string.pip_answer_speech_detail))
+                // Speaking an answer is independent of the chosen model, so it applies without one.
+                setOnCheckedChangeListener { _, checked ->
+                    if (!refreshing) {
+                        answerSpeechEnabled = checked
+                        refresh()
+                    }
+                }
+            }
             quick = preference(R.id.screen_quick) { quickNavigation = it }.apply {
                 text = itemText(R.string.screen_quick, getString(R.string.pip_quick_detail))
             }
@@ -172,6 +183,7 @@ class PipSettings : PipSettingsPage() {
                 section(R.string.pip_assistant)
                 line(followUp, 10)
                 line(interrupt)
+                line(speech)
                 line(quick)
                 line(early)
                 line(classic)
@@ -257,6 +269,7 @@ class PipSettings : PipSettingsPage() {
         followUp.isEnabled = config != null && !config.isRealtime
         followUp.visibility = if (followUp.isEnabled) View.VISIBLE else View.GONE
         interrupt.isChecked = interruptibleVoiceEnabled
+        speech.isChecked = answerSpeechEnabled
         interrupt.visibility = if (followUp.isEnabled && followUp.isChecked) View.VISIBLE else View.GONE
         refreshing = false
         agent.isEnabled = config != null

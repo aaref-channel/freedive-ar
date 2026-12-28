@@ -39,7 +39,12 @@ internal class AnswerOverlay(
         onFollowUp: (String) -> Boolean
     ): Boolean {
         if (!isValidAnswer(answer, screen)) return false
-        return display(answer.text, AnswerPlacement(screen, answer.anchor, evidence), compose = compose, onFollowUp = onFollowUp)
+        val shown = display(
+            answer.text, AnswerPlacement(screen, answer.anchor, evidence), compose = compose, onFollowUp = onFollowUp
+        )
+        // A live voice session already speaks the reply, so only the text card path is read aloud.
+        if (shown && !transcript) service.speakAnswer(answer.text)
+        return shown
     }
 
     fun showError(message: String, screen: AgentScreen? = null): Boolean =

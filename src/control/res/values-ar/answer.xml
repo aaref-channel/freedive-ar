@@ -1,0 +1,4 @@
+<resources>
+    <string name="pip_answer_speech">قول الإجابات بالعربي</string>
+    <string name="pip_answer_speech_detail">بيقرا كل إجابة بصوت مصري. كارت الإجابة بيظهر عادي لو الموبايل مش فيه صوت عربي.</string>
+</resources>
