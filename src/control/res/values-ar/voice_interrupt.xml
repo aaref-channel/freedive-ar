@@ -1,0 +1,6 @@
+<resources>
+    <string name="pip_voice_interrupt">اتكلم وPip شغال</string>
+    <string name="pip_voice_interrupt_detail">الموبايل بيسمع وPip شغال. لو اتكلمت المهمة بتتوقف. الموديل بيوصله آخر كلامك وآخر الكلام المتبادل والرسمة. بعد ما Pip يغيّر التطبيق، طلبك الأخير بس هو اللي بيتنقل. قول «وقف السمع» عشان تخلص.</string>
+    <string name="pip_voice_working">%1$s · %2$s</string>
+    <string name="pip_follow_up_starting">من غير إيدين · بيبدأ…</string>
+</resources>

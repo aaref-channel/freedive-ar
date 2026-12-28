@@ -1,0 +1,19 @@
+<resources>
+    <string name="quick_tile">اسأل Pip</string>
+    <string name="assistant_disclosure">إيماءة المساعد بتفتح Pip وده اختياري. التحكم في الشاشة بيمشي بالأكسسبيليتي. عشان تشارك النص والعناصر الظاهرة مع الموديل، فعّل وضع الوكيل لوحده.</string>
+    <string name="assistant_unavailable">اختار Freedive من الإعدادات › التطبيقات الافتراضية › المساعد الرقمي.</string>
+    <string name="quick_description">اسأل Pip وانت في أي تطبيق</string>
+    <string name="pip_entries">افتح Pip من أي مكان</string>
+    <string name="pip_entries_detail">الإعدادات السريعة والإيماءات والاختصارات</string>
+    <string name="pip_entries_intro">سيب تطبيقك مفتوح واسأل Pip من مكانه. دوس على المايك لما تحب تتكلم.</string>
+    <string name="pip_tile">الإعدادات السريعة</string>
+    <string name="pip_tile_help">انزل بإيدك مرتين، دوس تعديل، واسحب «اسأل Pip» للأزرار بتاعتك.</string>
+    <string name="pip_tile_add">ضيف اسأل Pip</string>
+    <string name="pip_tile_added">اسأل Pip اتضاف</string>
+    <string name="pip_gesture">إيماءة المساعد</string>
+    <string name="pip_gesture_help">لو Freedive مساعدك الرقمي الافتراضي، إيماءة المساعد في تليفونك بتفتح Pip.</string>
+    <string name="pip_choose_assistant">اختار المساعد</string>
+    <string name="pip_change_assistant">Freedive مختار · غيّر</string>
+    <string name="pip_shortcuts">الشاشة الرئيسية</string>
+    <string name="pip_shortcuts_help">اضغط مطوّل على أيقونة Freedive وبعدين اختار «اسأل Pip» أو «الإعدادات». اسحب اختصار على الشاشة الرئيسية عشان يفضل هناك.</string>
+</resources>

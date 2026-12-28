@@ -1,0 +1,16 @@
+<resources>
+    <string name="call_title">Pip · شاشة ومايك مباشر</string>
+    <string name="call_connecting">بيتصل بـGPT-Live…</string>
+    <string name="call_prompt">بسمعك</string>
+    <string name="call_active">بيشارك مع OpenAI</string>
+    <string name="call_expired">الجلسة المباشرة خلصت بعد 10 دقايق.</string>
+    <string name="call_unavailable">مقدرتش أبدأ GPT-Live. اتأكد من النت ومشاركة الشاشة ودعم الفيديو في الجهاز.</string>
+    <string name="call_lost">الجلسة المباشرة اتقطعت. مشاركة الشاشة والمايك وقفت.</string>
+    <string name="call_access">المفتاح ده مش مسموح له يستخدم GPT-Live 1.2. اتأكد من صلاحيات مشروع OpenAI.</string>
+    <string name="call_repeat">مقدرتش أفهمها كطلب كامل. قولها تاني.</string>
+    <string name="call_busy">فيه طلب قبل كده لسه شغال.</string>
+    <string name="call_moved">الشاشة اتغيرت قبل ما أبدأ. اطلب تاني على الشاشة الجديدة.</string>
+    <string name="call_interrupted">وقفت الحركة اللي قبل كده.</string>
+    <string name="call_handoff">المشاركة وقفت. كمّل في Pip.</string>
+    <string name="call_ended">مشاركة الشاشة والمايك وقفت.</string>
+</resources>
