@@ -112,6 +112,9 @@ class LocalVoice internal constructor(
     /** The phone's own engine may exist and still have no Arabic. The shipped engine answers then. */
     internal var fallback: (() -> VoiceInput?)? = null
 
+    /** Speech to text through the user's own model provider, when one is configured. */
+    internal var cloudInput: (() -> VoiceInput?)? = null
+
     /** Told once when the shipped engine takes over, because it mishears more than the phone's own. */
     internal var onShipped: (() -> Unit)? = null
     private var announced = false
@@ -233,13 +236,19 @@ class LocalVoice internal constructor(
                 // A phone without the language is the case the shipped engine exists for.
                 SpeechSupport.PENDING, SpeechSupport.DOWNLOADABLE,
                 SpeechSupport.UNSUPPORTED, SpeechSupport.UNAVAILABLE -> {
-                    val shipped = try {
-                        fallback?.invoke()
+                    val cloud = try {
+                        cloudInput?.invoke()
                     } catch (_: RuntimeException) {
                         null
                     }
-                    if (shipped != null && active === this) {
-                        if (!announced) {
+                    val shipped = if (cloud == null) try {
+                        fallback?.invoke()
+                    } catch (_: RuntimeException) {
+                        null
+                    } else null
+                    val replacement = cloud ?: shipped
+                    if (replacement != null && active === this) {
+                        if (shipped != null && !announced) {
                             announced = true
                             try {
                                 onShipped?.invoke()
@@ -247,9 +256,9 @@ class LocalVoice internal constructor(
                             }
                         }
                         input.destroy()
-                        input = shipped
+                        input = replacement
                         localeResolved = false
-                        shipped.checkLocale(tag) { next -> localeChecked(tag, next) }
+                        replacement.checkLocale(tag) { next -> localeChecked(tag, next) }
                         return
                     }
                     return fail(

@@ -44,6 +44,9 @@ class ControlActivity : Activity() {
     private val chatSettings by lazy { getSharedPreferences("freedive.chat", MODE_PRIVATE) }
     private val voice by lazy {
         LocalVoice(this).also { engine ->
+            engine.cloudInput = {
+                if (GeminiTranscribe.available(ModelSession.current?.config)) CloudVoiceInput(this) else null
+            }
             engine.onShipped = {
                 runOnUiThread { Toast.makeText(this, R.string.voice_error_shipped, Toast.LENGTH_LONG).show() }
             }

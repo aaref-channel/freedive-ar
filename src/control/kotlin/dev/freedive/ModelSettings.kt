@@ -103,6 +103,10 @@ internal class ModelSession(
         return transport.call(GeminiLive.create(config), ModelProvider.GEMINI)
     }
 
+    /** Speech to text through the same key and transport as everything else. */
+    fun transcribeRequest(wav: ByteArray): okhttp3.Call =
+        transport.call(GeminiTranscribe.request(config, wav), ModelProvider.GEMINI)
+
     fun geminiLiveOfferRequest(id: String, offer: String): okhttp3.Call {
         check(current === this && access != ScreenAccess.GOAL)
         return transport.call(GeminiLive.offer(config, id, offer), ModelProvider.GEMINI)
