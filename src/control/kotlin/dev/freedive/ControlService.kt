@@ -58,6 +58,8 @@ class ControlService : AccessibilityService() {
     private var panel: ControlPanel? = null
     private var agent: ActiveTask? = null
     @Volatile internal var background: PipDisplay? = null
+        private set
+
     private var speech: AndroidAnswerSpeech? = null
 
     /** Speaks an answer when the Arabic voice toggle is on. The answer card is shown either way. */
@@ -69,7 +71,6 @@ class ControlService : AccessibilityService() {
         }
         voice.speak(text)
     }
-        private set
     internal var chatVisible = false
         set(value) {
             if (field == value) return
