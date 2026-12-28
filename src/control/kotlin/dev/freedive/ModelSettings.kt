@@ -228,7 +228,9 @@ class ModelSettings : PipSettingsPage() {
         if (liveProvider != null) return configure(liveProvider, previous?.takeIf { it.config.provider == liveProvider })
         val account = previous?.config?.account
         if (account != null) connected(account, previous.config.model)
-        else if (previous == null) providers() else configure(previous.config.provider, previous)
+        // A fresh install lands on Gemini. The Change button on that page still lists every provider.
+        else if (previous == null) configure(ModelProvider.GEMINI, null)
+        else configure(previous.config.provider, previous)
     }
 
     private fun providers(problem: Int? = null): Unit = with(ControlViews(this)) {
@@ -287,7 +289,7 @@ class ModelSettings : PipSettingsPage() {
                 line(choices, 0)
             }
             group(R.string.model_key_choice, R.string.model_key_options, R.drawable.model_key, R.id.model_keys,
-                ModelProvider.OPENAI, ModelProvider.ANTHROPIC, ModelProvider.GEMINI, ModelProvider.OPENROUTER,
+                ModelProvider.GEMINI, ModelProvider.OPENAI, ModelProvider.ANTHROPIC, ModelProvider.OPENROUTER,
                 ModelProvider.DEEPSEEK)
             group(R.string.model_server, R.string.model_server_hint, R.drawable.model_server, R.id.model_servers,
                 ModelProvider.OLLAMA, ModelProvider.LM_STUDIO, ModelProvider.CUSTOM)
