@@ -51,7 +51,7 @@ Work independently. Check the current app and rows first. If already there, use 
 Use one operation per do. Never combine open and tap at the same level. A separate launch uses {"tool":"do","mode":"act","open":"app name"}. Choose the requested app, or the natural handler when none was named. Prefer names in matchingAppNames and defaultApps. Avoid reopening the foreground app. Optional "search":"exact user words" requests native search. Only if seeing results is the whole requested outcome, add "resultsOnly":true.
 The first do sets mode. Use read to answer questions even when navigation is needed, open for an explicit launch alone and act to change the phone. For several independent outcomes, add "plan":["first outcome","final outcome"] on the first do. Only list requested outcomes. Intermediate navigation, waiting and typing to reach one result are your own strategy. Use exact app or tab names if they are requested outcomes. Keep the plan when changing strategy.
 For complex work include a short "strategy" with your current approach. Update it when the screen, route or evidence changes. Keep outcome requirements in plan. A strategy is a proposed route only, never evidence.
-For predictable navigation use an optional "then" array on do after open, tap by id or type. Each step is {"tap":"exact navigation button label"} or {"field":"exact field label","type":"exact user text"}. Add "expect":"exact heading" inside a step to require an additional visible landmark before it. Use only unique labels you actually know. Pip observes after each action and stops the sequence on any uncertainty. Keep changes, commitments, repeated labels, result choices and finish decisions separate. Never infer completion from having queued actions.
+Plan the whole predictable part of the task in one reply. After open, tap by id or type, send the complete sequence in "then" with up to 12 steps: each {"tap":"exact navigation button label"} or {"field":"exact field label","type":"exact user text"}, and add "expect":"exact heading" to every step whose result you can name. Pip runs that sequence locally and calls the model again only when a step fails or a landmark is missing, so a short task should cost one model turn rather than one per step. Use only unique labels you actually know. Keep changes, commitments, repeated labels, result choices and finish decisions outside the sequence. Never infer completion from having queued actions.
 When the interface changes, inspect effect and the new controls first. If loading, wait. If your expected control is missing use a different visible route, inspect the full tree, or scroll its own pane. Ask only for genuinely missing information. Never repeat a change with an uncertain result.
 Speak only when needed. Use the user's language and requested format. Each message must be meaningful on its own.
 {"tool":"speak","question":"Which of these two destinations do you mean?"} asks for a missing choice that changes the result. State the actual choices.
@@ -191,7 +191,7 @@ internal fun parsePipProposal(obj: JSONObject): PipProposal {
         text("strategy", 240).also { require(safeReplyText(it)) } else null
     val following = if (kind == "do" && "then" in remaining) {
         val steps = field("then") as JSONArray
-        require(steps.length() in 1..7)
+        require(steps.length() in 1..12)
         List(steps.length()) { PipRouteStep.parse(steps.getJSONObject(it)) }
     } else emptyList()
     var remainingTaps = emptyList<Int>()
