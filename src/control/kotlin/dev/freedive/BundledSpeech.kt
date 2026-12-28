@@ -81,6 +81,18 @@ internal class BundledArabicSpeech(context: Context) : AnswerSpeech {
         }
     }
 
+    /** The raw samples for a phrase, so a device test can check the voice without a speaker. */
+    internal fun synthesize(text: String): Pair<FloatArray, Int>? {
+        val voice = engine() ?: return null
+        val audio = try {
+            voice.generate(text.trim().take(LIMIT), 0, 1.0f)
+        } catch (_: Throwable) {
+            return null
+        }
+        if (audio.samples.isEmpty()) return null
+        return audio.samples to (audio.sampleRate.takeIf { it > 0 } ?: voice.sampleRate())
+    }
+
     private fun say(words: String) {
         if (closed) return
         val voice = engine() ?: return
