@@ -1,0 +1,36 @@
+<resources>
+    <string name="live_sessions">جلسات مباشرة</string>
+    <string name="live_sessions_detail">شارك شاشتك والمايك مع OpenAI أو Google بمفتاح API مؤهل</string>
+    <string name="live_plan_limit">الدخول بحساب ChatGPT بيدعم النص والصور. الصوت والفيديو المباشر محتاجين مفتاح API لوحده.</string>
+    <string name="live_native">GPT-Live 1.2</string>
+    <string name="live_disclosure">بموافقتك، Pip بيشارك شاشتك كلها والمايك مع OpenAI لمدة 10 دقايق كحد أقصى. ده بيشمل تطبيقات وإشعارات تانية، حتى لو مشاركة الصور مقفولة.</string>
+    <string name="live_billing">OpenAI بتحاسب على المكالمات والحركات لوحدها غير ChatGPT. دوس وقّف على Pip عشان تخلص المشاركة.</string>
+    <string name="live_planner_hint">اختار موديل شات من OpenAI للحركات. هتحتاج مفتاح API عنده صلاحية GPT-Live.</string>
+    <string name="live_choose_planner">اختار موديل OpenAI</string>
+    <string name="live_needs_agent">فعّل وضع الوكيل من الإعدادات عشان Pip يقرا ويستخدم العناصر في التطبيقات.</string>
+    <string name="live_needs_access">فعّل Freedive Control في الأكسسبيليتي عشان Pip يتحرك.</string>
+    <string name="live_ready">Pip بيستخدم %1$s للحركات في التطبيقات.</string>
+    <string name="live_running">جلسة مباشرة شغالة</string>
+    <string name="live_needs_mic">اسمح بالمايك عشان تبدأ الجلسة.</string>
+    <string name="live_open_settings">افتح معلومات التطبيق</string>
+    <string name="live_start">شارك الشاشة كلها والمايك</string>
+    <string name="live_end">اقفل الجلسة المباشرة</string>
+    <string name="live_cancelled">مشاركة الشاشة اتلغت. مفيش جلسة بدأت.</string>
+    <string name="live_cannot_start">مقدرتش أبدأ المشاركة. اتأكد من الموديل والصلاحيات وجرّب تاني.</string>
+    <string name="live_overview">اختار مزود مباشر</string>
+    <string name="live_comparison">GPT-Live بيتكلم ويطلب حركات أندرويد. Gemini Live بيتكلم عن شاشتك. الاتنين محتاجين موافقة مشاركة لوحدها.</string>
+    <string name="live_keys">استخدم مفتاح API بتاعك. الجلسات المباشرة ممكن تتحاسب عليها.</string>
+    <string name="gemini_choose">اختار موديل Gemini</string>
+    <string name="gemini_native">Gemini Live 1</string>
+    <string name="gemini_disclosure">لمدة 10 دقايق كحد أقصى، Google بتستقبل شاشتك كلها والمايك، بما فيهم تطبيقات وإشعارات تانية، حتى لو مشاركة الصور مقفولة.</string>
+    <string name="gemini_billing">استخدم مشروع مطوّر مدفوع مؤهل. Google ممكن تحاسب على الاستخدام وتحتفظ بالبيانات. ابعد عن الشاشات الخاصة. دوس وقّف على Pip عشان تخلص المشاركة.</string>
+    <string name="gemini_planner_hint">اختار موديل شات من Gemini للمهام العادية. الجلسات المباشرة بتستخدم Gemini Live 1 للصوت وأسئلة الشاشة بس.</string>
+    <string name="gemini_ready">كلام بس. Pip يجاوب على أسئلة عن شاشتك. عشان تتحكم في التطبيقات، اقفل المكالمة الأول.</string>
+    <string name="gemini_start">شارك الشاشة والمايك مع Google</string>
+    <string name="gemini_needs_agent">فعّل وضع الوكيل من الإعدادات عشان تسمح بقراءة الشاشة.</string>
+    <string name="gemini_needs_access">فعّل Freedive Control في الأكسسبيليتي عشان Pip يظهر زرار الوقف.</string>
+    <string name="gemini_connecting">بيتصل بـGemini Live…</string>
+    <string name="gemini_active">بيشارك مع Google</string>
+    <string name="gemini_access">المفتاح ده مش مسموح له يستخدم Gemini Live 1. اتأكد من صلاحيات مشروع Google.</string>
+    <string name="gemini_unavailable">مقدرتش أبدأ Gemini Live. اتأكد من النت والمفتاح ومشاركة الشاشة.</string>
+</resources>
