@@ -94,6 +94,13 @@ jobs:
             adb shell am instrument -w -r -e class dev.freedive.AgentDeviceTest -e agentPort 8080 -e agentModel local-no-inference -e agentQuick false -e agentGoal "$GOAL" -e agentExpected "$EXPECTED" dev.freedive.control.test/androidx.test.runner.AndroidJUnitRunner > /tmp/instrument.txt 2>&1
             echo "instrument exit: $?"
             adb logcat -d -s PipPerf:D > /tmp/pip-perf.txt
+            adb logcat -d > /tmp/full-logcat.txt
+            adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+            adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+            adb shell screencap -p /sdcard/bench.png
+            adb pull /sdcard/bench.png /tmp/bench.png >/dev/null 2>&1
+            echo "--- screen text"
+            grep -oE 'text="[^"]+"' /tmp/ui.xml 2>/dev/null | sed 's/text=//' | head -40
       - name: Numbers
         if: always()
         run: |
@@ -117,3 +124,6 @@ jobs:
             /tmp/pip-perf.txt
             /tmp/instrument.txt
             /tmp/instrumentations.txt
+            /tmp/full-logcat.txt
+            /tmp/ui.xml
+            /tmp/bench.png
