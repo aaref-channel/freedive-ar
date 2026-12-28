@@ -126,5 +126,6 @@ jobs:
             /tmp/instrument.txt
             /tmp/instrumentations.txt
             /tmp/full-logcat.txt
+            /tmp/fake-requests.log
             /tmp/ui.xml
             /tmp/bench.png

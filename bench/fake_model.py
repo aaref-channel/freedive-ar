@@ -30,16 +30,40 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length") or 0)
-        if length:
-            self.rfile.read(length)
-        print("CALL", self.path, flush=True)
-        self.reply({
-            "id": "bench",
-            "object": "chat.completion",
-            "choices": [{"index": 0, "finish_reason": "stop",
-                         "message": {"role": "assistant", "content": json.dumps(PLAN)}}],
-            "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150},
-        })
+        body = self.rfile.read(length).decode("utf-8", "replace") if length else ""
+        stream = '"stream": true' in body.replace(" ", " ") or '"stream":true' in body
+        print("CALL", self.path, "stream" if stream else "plain", flush=True)
+        try:
+            with open("/tmp/fake-requests.log", "a") as log:
+                log.write(body[:4000].replace("\n", " ") + "\n")
+        except OSError:
+            pass
+        content = json.dumps(PLAN)
+        if not stream:
+            self.reply({
+                "id": "bench",
+                "object": "chat.completion",
+                "choices": [{"index": 0, "finish_reason": "stop",
+                             "message": {"role": "assistant", "content": content}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150},
+            })
+            return
+        # A streaming client reads server-sent events, not one JSON body.
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        head = {"id": "bench", "object": "chat.completion.chunk",
+                "choices": [{"index": 0, "delta": {"role": "assistant", "content": content},
+                             "finish_reason": None}]}
+        tail = {"id": "bench", "object": "chat.completion.chunk",
+                "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 50, "total_tokens": 150}}
+        for payload in (head, tail):
+            self.wfile.write(("data: " + json.dumps(payload) + "\n\n").encode())
+            self.wfile.flush()
+        self.wfile.write(b"data: [DONE]\n\n")
+        self.wfile.flush()
 
     def log_message(self, *args):
         pass
