@@ -193,6 +193,12 @@ class PipSetup : PipSettingsPage() {
             }
         }, 22)
         if (last) footer.line(button(R.string.intro_chat).apply { setOnClickListener { enter(true) } })
+        // Which build is this. He has installed the wrong one before, and the number ends that.
+        footer.line(label(getString(R.string.intro_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE), 11)
+            .apply {
+                gravity = Gravity.CENTER
+                setTextColor(muted)
+            }, 6)
         root.addView(footer, MATCH_PARENT, WRAP_CONTENT)
         setContentView(root)
         if (direction != 0 && ValueAnimator.areAnimatorsEnabled()) {
