@@ -15,6 +15,8 @@ import android.widget.Button
 import android.widget.CompoundButton
 import android.widget.Switch
 import android.widget.Toast
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 
 internal fun Activity.microphoneSettings() {
     try {
@@ -59,6 +61,9 @@ internal fun Activity.accessSettings() {
 }
 
 private const val MIC = 1
+private const val EXPORT = 2
+private const val IMPORT = 3
+private const val BACKUP_LIMIT = 1024 * 1024
 
 class PipSettings : PipSettingsPage() {
     private val ui by lazy { ControlViews(this) }
@@ -191,6 +196,15 @@ class PipSettings : PipSettingsPage() {
                     R.drawable.model_next, R.id.pip_entries).apply {
                     setOnClickListener { startActivity(Intent(context, PipEntrySettings::class.java)) }
                 })
+                section(R.string.pip_backup_title)
+                line(option(R.string.pip_backup_export, R.string.pip_backup_export_detail,
+                    R.drawable.pip_entries, R.drawable.model_external).apply {
+                    setOnClickListener { chooseBackup(Intent.ACTION_CREATE_DOCUMENT, EXPORT) }
+                }, 10)
+                line(option(R.string.pip_backup_import, R.string.pip_backup_import_detail,
+                    R.drawable.pip_entries, R.drawable.model_external).apply {
+                    setOnClickListener { chooseBackup(Intent.ACTION_OPEN_DOCUMENT, IMPORT) }
+                })
 
             })
         }
@@ -217,6 +231,59 @@ class PipSettings : PipSettingsPage() {
     }
 
     private fun hasMic() = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
+    private fun chooseBackup(action: String, request: Int) {
+        val intent = Intent(action).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/json"
+            if (action == Intent.ACTION_CREATE_DOCUMENT) putExtra(Intent.EXTRA_TITLE, "freedive-settings.json")
+        }
+        try {
+            startActivityForResult(intent, request)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.pip_backup_failed, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    // readNBytes is API 33; the control build starts at 31.
+    private fun readBackup(stream: InputStream): String {
+        val bytes = ByteArrayOutputStream()
+        val chunk = ByteArray(8192)
+        while (bytes.size() < BACKUP_LIMIT) {
+            val read = stream.read(chunk)
+            if (read < 0) break
+            bytes.write(chunk, 0, read)
+        }
+        return bytes.toString("UTF-8")
+    }
+
+    override fun onActivityResult(request: Int, result: Int, data: Intent?) {
+        super.onActivityResult(request, result, data)
+        if (result != RESULT_OK) return
+        val uri = data?.data ?: return
+        if (request == EXPORT) {
+            val saved = runCatching {
+                val stream = contentResolver.openOutputStream(uri) ?: return@runCatching false
+                stream.use { it.write(SettingsBackup.export(this).toByteArray()) }
+                true
+            }.getOrDefault(false)
+            Toast.makeText(this, if (saved) R.string.pip_backup_saved else R.string.pip_backup_failed,
+                Toast.LENGTH_LONG).show()
+            return
+        }
+        if (request != IMPORT) return
+        val text = runCatching {
+            val stream = contentResolver.openInputStream(uri) ?: return@runCatching null
+            stream.use { readBackup(it) }
+        }.getOrNull()
+        val restored = if (text.isNullOrBlank()) 0 else SettingsBackup.restore(this, text)
+        Toast.makeText(this, if (restored > 0) R.string.pip_backup_restored else R.string.pip_backup_invalid,
+            Toast.LENGTH_LONG).show()
+        if (restored > 0) {
+            refresh()
+            recreate()
+        }
+    }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, results: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, results)
