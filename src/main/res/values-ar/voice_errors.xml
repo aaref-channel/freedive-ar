@@ -1,0 +1,13 @@
+<resources>
+    <string name="voice_error_microphone">المايك مقفول. اكتب الأمر بدل ما تتكلم.</string>
+    <string name="voice_error_timeout">الصوت خد وقت طويل. جرّب تاني أو اكتب.</string>
+    <string name="voice_error_engine">الصوت على التليفون مش متاح. اكتب الأمر بدل ما تتكلم.</string>
+    <string name="voice_error_open">مش قادر أفتح الصوت على التليفون. اكتب الأمر بدل ما تتكلم.</string>
+    <string name="voice_error_start">مش قادر أبدأ التسجيل. اكتب الأمر بدل ما تتكلم.</string>
+    <string name="voice_error_empty">مسمعتش كلام. جرّب تاني.</string>
+    <string name="voice_error_language_unavailable">الصوت باللغة دي مش متاح. اختار لغة تانية أو اكتب.</string>
+    <string name="voice_error_language_unsupported">اللغة دي مش مدعومة. اختار لغة تانية أو اكتب.</string>
+    <string name="voice_error_recognition">التعرّف على الكلام فشل. جرّب تكتب بدلها.</string>
+    <string name="voice_error_language_pending">حزمة الصوت دي لسه مش جاهزة. جرّب بعد شوية أو اكتب.</string>
+    <string name="voice_error_language_download">نزّل حزمة اللغة من إعدادات الصوت في تليفونك، أو اكتب.</string>
+</resources>

@@ -46,6 +46,8 @@ android {
 
     defaultConfig {
         applicationId = "dev.freedive"
+        // The shipped speech engine needs its own native library; drop the 32-bit x86 build only.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         minSdk = 26
         targetSdk = 36
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -70,6 +72,8 @@ kotlin {
 }
 
 dependencies {
+    // Arabic speech and recognition that travel with the app (see scripts/prepare-models.sh).
+    implementation(files("libs/sherpa-onnx.aar"))
     "controlImplementation"("com.google.mlkit:genai-prompt:1.0.0")
     "controlImplementation"("com.google.mlkit:text-recognition:16.0.1")
     "controlImplementation"("com.squareup.okhttp3:okhttp:5.3.2")

@@ -3,6 +3,9 @@ name: Device benchmark
 on:
   workflow_dispatch:
     inputs:
+      asr:
+        description: Whisper size for the shipped recogniser (tiny or base)
+        default: tiny
       ref:
         description: Commit or branch to measure
         default: instinct-arabic
@@ -38,6 +41,10 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platforms;android-36" "build-tools;36.0.0" "emulator" \
             "system-images;android-31;google_apis;x86_64" > /dev/null
+      - name: Prepare Arabic models
+        env:
+          ASR_SIZE: ${{ inputs.asr }}
+        run: bash scripts/prepare-models.sh
       - name: Build debug APKs
         run: |
           chmod +x gradlew

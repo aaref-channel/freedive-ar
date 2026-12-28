@@ -107,16 +107,22 @@ internal interface VoiceInput {
 class LocalVoice internal constructor(
     private val message: (Int) -> String,
     private val hasEngine: () -> Boolean = { true },
-    private val openInput: () -> VoiceInput?
+    private val openInput: () -> VoiceInput?,
+    // The phone's own engine may exist and still have no Arabic. The shipped engine answers then.
+    private val fallback: (() -> VoiceInput?)? = null
 ) {
     constructor(context: Context) : this(
         context::getString,
-        { Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context) },
         {
-            if (Build.VERSION.SDK_INT >= 31) {
+            (Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) ||
+                BundledVoice.shipped(context)
+        },
+        {
+            if (Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)) {
                 AndroidVoiceInput(SpeechRecognizer.createOnDeviceSpeechRecognizer(context), context)
-            } else null
-        }
+            } else BundledVoice.input(context)
+        },
+        { BundledVoice.input(context) }
     )
 
     private var active: Utterance? = null
@@ -202,7 +208,7 @@ class LocalVoice internal constructor(
     }
 
     private inner class Utterance(
-        val input: VoiceInput,
+        var input: VoiceInput,
         val feedback: Feedback?,
         val onPartial: (String) -> Unit,
         val onFinal: (String) -> Unit,
@@ -218,10 +224,30 @@ class LocalVoice internal constructor(
             if (active !== this || localeResolved) return
             localeResolved = true
             when (support) {
-                SpeechSupport.PENDING -> return fail(R.string.voice_error_language_pending)
-                SpeechSupport.DOWNLOADABLE -> return fail(R.string.voice_error_language_download)
-                SpeechSupport.UNSUPPORTED -> return fail(R.string.voice_error_language_unsupported)
-                SpeechSupport.UNAVAILABLE -> return fail(R.string.voice_error_language_unavailable)
+                // A phone without the language is the case the shipped engine exists for.
+                SpeechSupport.PENDING, SpeechSupport.DOWNLOADABLE,
+                SpeechSupport.UNSUPPORTED, SpeechSupport.UNAVAILABLE -> {
+                    val shipped = try {
+                        fallback?.invoke()
+                    } catch (_: RuntimeException) {
+                        null
+                    }
+                    if (shipped != null && active === this) {
+                        input.destroy()
+                        input = shipped
+                        localeResolved = false
+                        shipped.checkLocale(tag) { next -> localeChecked(tag, next) }
+                        return
+                    }
+                    return fail(
+                        when (support) {
+                            SpeechSupport.PENDING -> R.string.voice_error_language_pending
+                            SpeechSupport.DOWNLOADABLE -> R.string.voice_error_language_download
+                            SpeechSupport.UNSUPPORTED -> R.string.voice_error_language_unsupported
+                            else -> R.string.voice_error_language_unavailable
+                        }
+                    )
+                }
                 // An incomplete report cannot distinguish a missing pack from an engine
                 // that cannot inspect its packs. Let the recognizer check the request.
                 SpeechSupport.INSTALLED, SpeechSupport.UNKNOWN, SpeechSupport.LEGACY -> Unit

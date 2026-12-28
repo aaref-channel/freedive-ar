@@ -60,14 +60,20 @@ class ControlService : AccessibilityService() {
     @Volatile internal var background: PipDisplay? = null
         private set
 
-    private var speech: AndroidAnswerSpeech? = null
+    private var speech: AnswerSpeech? = null
 
-    /** Speaks an answer when the Arabic voice toggle is on. The answer card is shown either way. */
+    /**
+     * Speaks an answer when the Arabic voice toggle is on. The answer card is shown either way.
+     * The shipped Arabic voice comes first, because the phone's own engine may have no Arabic at all.
+     */
     internal fun speakAnswer(text: String) {
         if (!answerSpeechEnabled) return
-        val voice = speech ?: AndroidAnswerSpeech(this).also {
-            speech = it
-            it.start()
+        val current = speech
+        val voice = when {
+            current is BundledArabicSpeech && current.failed ->
+                AndroidAnswerSpeech(this).also { it.start(); speech = it }
+            current != null -> current
+            else -> BundledArabicSpeech(this).also { it.start(); speech = it }
         }
         voice.speak(text)
     }
