@@ -78,6 +78,11 @@ jobs:
             adb install -r build/outputs/apk/control/debug/*.apk
             adb install -r build/outputs/apk/androidTest/control/debug/*.apk
             adb shell pm list instrumentation | tee /tmp/instrumentations.txt
+            adb shell settings put secure accessibility_enabled 1
+            adb shell settings put secure enabled_accessibility_services dev.freedive.control/dev.freedive.ControlService
+            sleep 8
+            adb shell settings get secure enabled_accessibility_services
+            adb shell dumpsys accessibility | grep -m3 -i freedive || true
             adb logcat -c
             adb shell am instrument -w -r -e class dev.freedive.AgentDeviceTest -e agentPort 8080 -e agentModel local-no-inference -e agentQuick false -e agentGoal "$GOAL" -e agentExpected "$EXPECTED" dev.freedive.control.test/androidx.test.runner.AndroidJUnitRunner > /tmp/instrument.txt 2>&1
             echo "instrument exit: $?"
@@ -90,6 +95,12 @@ jobs:
           cat /tmp/pip-perf.txt 2>/dev/null || echo none
           echo "--- test result"
           grep -E "OK \(|FAILURES|INSTRUMENTATION_CODE|INSTRUMENTATION_STATUS: (stack|stream)" /tmp/instrument.txt 2>/dev/null | head -20 || true
+          echo "--- freedive_eval"
+          grep -oE "freedive_eval=[^,]{0,1200}" /tmp/instrument.txt 2>/dev/null | head -3 || true
+          echo "--- timing lines"
+          grep -E "modelCalls|launch_dispatch|gesture_dispatch|\"stage\"" /tmp/instrument.txt 2>/dev/null | head -20 || true
+          echo "--- instrument head"
+          head -30 /tmp/instrument.txt 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
