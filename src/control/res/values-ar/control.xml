@@ -1,0 +1,23 @@
+<resources>
+    <string name="control_name">Freedive</string>
+    <string name="control_heading">استخدم Pip فوق التطبيقات</string>
+    <string name="control_disclosure">الأكسسبيليتي في أندرويد بيخلي Pip يقرا النص والعناصر الظاهرة، ويدوس ويسكرول ويسحب ويكتب جوه تطبيقاتك. الشاشات ممكن يكون فيها معلومات خاصة.</string>
+    <string name="control_privacy">وضع الوكيل بيشارك نص الشاشة مع الموديل أثناء المهمة. الصور اختيارية. الاتنين مقفولين من الأول، وتقدر توقّف في أي وقت.</string>
+    <string name="control_open_settings">افتح الأكسسبيليتي</string>
+    <string name="control_settings_error">افتح الأكسسبيليتي من إعدادات أندرويد واختار Freedive Control.</string>
+    <string name="control_enabled">متصل</string>
+    <string name="control_not_enabled">ظبّط التحكم في الشاشة</string>
+    <string name="control_show">اظهر Pip</string>
+    <string name="control_hide">خبّي Pip</string>
+    <string name="control_open_panel">افتح Pip</string>
+    <string name="control_move_left">حرّك Pip شمال</string>
+    <string name="control_move_right">حرّك Pip يمين</string>
+    <string name="control_move_up">حرّك Pip فوق</string>
+    <string name="control_move_down">حرّك Pip تحت</string>
+    <string name="control_unavailable">Pip مقدرش يفتح. اتأكد من الأكسسبيليتي في إعدادات أندرويد.</string>
+    <string name="control_model_setup">اختار موديل</string>
+    <string name="control_model_ready">%1$s · %2$s</string>
+    <string name="control_access_description">Pip يقدر يقرا النص ويدوس ويسكرول ويسحب ويكتب جوه تطبيقاتك. الموديل بيوصله طلبك، ولو فعّلت وضع الوكيل بيوصله النص الظاهر في كل خطوة. مشاركة الصور اختيار تاني في Freedive. اقفل الخدمة دي عشان تفصل Pip. على أندرويد 13 وأحدث، Pip يقدر كمان يستخدم الكيبورد بتاعك يكتب ويرسل بحث.</string>
+    <string name="control_service_label">Freedive Control</string>
+    <string name="control_service_summary">خلي Pip يستخدم تطبيقاتك لما تطلب</string>
+</resources>
