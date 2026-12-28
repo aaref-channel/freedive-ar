@@ -1,0 +1,78 @@
+name: Smoke test the signed APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: APK download URL
+        default: https://github.com/aaref-channel/freedive-ar/releases/download/v0.7.0-beta.1-ar.1/Freedive-Control-instinct-0.7.0-beta.1.apk
+      locale:
+        description: Device locale to boot with
+        default: ar-EG
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Download the APK
+        run: |
+          curl -sSL -o /tmp/app.apk "${{ inputs.url }}"
+          ls -l /tmp/app.apk
+          sha256sum /tmp/app.apk
+      - name: Emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || true
+      - name: Install and launch on an Android 13 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          LOCALE: ${{ inputs.locale }}
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set +e
+            adb wait-for-device
+            timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 3; done'
+            echo "--- first boot done"
+            adb root; sleep 5
+            adb shell setprop persist.sys.locale "$LOCALE"
+            adb reboot
+            adb wait-for-device
+            timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = "1" ]; do sleep 3; done'
+            echo "locale=$(adb shell getprop persist.sys.locale) product=$(adb shell getprop ro.product.locale)"
+            adb install -r /tmp/app.apk
+            echo "install exit: $?"
+            adb shell pm list packages | grep -i freedive
+            adb shell dumpsys package dev.freedive.control | grep -E "versionCode|versionName|firstInstallTime" | head -5
+            adb logcat -c
+            adb shell am start -W -n dev.freedive.control/dev.freedive.ControlActivity
+            echo "start exit: $?"
+            sleep 12
+            adb shell dumpsys activity activities | grep -iE "mResumedActivity|topResumedActivity" | head -5
+            adb shell screencap -p /sdcard/s.png
+            adb pull /sdcard/s.png /tmp/screen.png
+            adb logcat -d > /tmp/logcat.txt
+            echo "--- crashes"
+            grep -E "FATAL EXCEPTION|AndroidRuntime: (FATAL|Process)|Resources.NotFoundException|IllegalFormat" -A 20 /tmp/logcat.txt | head -80
+            echo "--- freedive lines"
+            grep -iE "freedive" /tmp/logcat.txt | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ inputs.locale }}
+          path: |
+            /tmp/logcat.txt
+            /tmp/screen.png
