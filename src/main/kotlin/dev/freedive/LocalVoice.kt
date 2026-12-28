@@ -112,6 +112,10 @@ class LocalVoice internal constructor(
     /** The phone's own engine may exist and still have no Arabic. The shipped engine answers then. */
     internal var fallback: (() -> VoiceInput?)? = null
 
+    /** Told once when the shipped engine takes over, because it mishears more than the phone's own. */
+    internal var onShipped: (() -> Unit)? = null
+    private var announced = false
+
     constructor(context: Context) : this(
         context::getString,
         {
@@ -235,6 +239,13 @@ class LocalVoice internal constructor(
                         null
                     }
                     if (shipped != null && active === this) {
+                        if (!announced) {
+                            announced = true
+                            try {
+                                onShipped?.invoke()
+                            } catch (_: RuntimeException) {
+                            }
+                        }
                         input.destroy()
                         input = shipped
                         localeResolved = false

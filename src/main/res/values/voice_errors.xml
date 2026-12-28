@@ -10,4 +10,5 @@
     <string name="voice_error_recognition">On-device recognition failed. Try typing instead.</string>
     <string name="voice_error_language_pending">This speech pack is not ready yet. Try later or type.</string>
     <string name="voice_error_language_download">Install this language pack in your phone’s voice settings, or type.</string>
+    <string name="voice_error_shipped">Your phone has no Arabic speech engine, so the app is using its own. It may mishear some words; type instead if it misses.</string>
 </resources>

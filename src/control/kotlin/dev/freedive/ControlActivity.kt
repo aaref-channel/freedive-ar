@@ -17,6 +17,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.Toast
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -41,7 +42,13 @@ class ControlActivity : Activity() {
     private var listenWhenFocused = false
     private lateinit var home: ChatHome
     private val chatSettings by lazy { getSharedPreferences("freedive.chat", MODE_PRIVATE) }
-    private val voice by lazy { LocalVoice(this) }
+    private val voice by lazy {
+        LocalVoice(this).also { engine ->
+            engine.onShipped = {
+                runOnUiThread { Toast.makeText(this, R.string.voice_error_shipped, Toast.LENGTH_LONG).show() }
+            }
+        }
+    }
     private var dark = false
     private val mode get() = when {
         chatSettings.getBoolean("chatOnly", false) -> ChatMode.TEXT
