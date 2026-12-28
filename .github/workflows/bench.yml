@@ -42,6 +42,12 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon assembleControlDebug assembleControlDebugAndroidTest
+      - name: Emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || true
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -58,6 +64,8 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 720x1600 -camera-back none -camera-front none
           script: |
+            set -x
+            adb devices
             adb shell wm density 280
             adb reverse tcp:8080 tcp:8080
             nohup python3 bench/fake_model.py > /tmp/fake.log 2>&1 &
@@ -65,13 +73,15 @@ jobs:
             curl -s http://127.0.0.1:8080/v1/models; echo
             adb install -r build/outputs/apk/control/debug/*.apk
             adb install -r build/outputs/apk/androidTest/control/debug/*.apk
+            adb shell pm list instrumentation | tee /tmp/instrumentations.txt
             adb logcat -c
             adb shell am instrument -w -r \
               -e class dev.freedive.AgentDeviceTest \
               -e agentPort 8080 -e agentModel local-no-inference \
               -e agentQuick false \
               -e agentGoal "$GOAL" -e agentExpected "$EXPECTED" \
-              dev.freedive.control.test/androidx.test.runner.AndroidJUnitRunner | tee /tmp/instrument.txt || true
+              dev.freedive.control.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | tee /tmp/instrument.txt
+            echo "instrument exit: $?"
             adb logcat -d -s PipPerf:D > /tmp/pip-perf.txt || true
       - name: Numbers
         if: always()
@@ -89,3 +99,4 @@ jobs:
             /tmp/fake.log
             /tmp/pip-perf.txt
             /tmp/instrument.txt
+            /tmp/instrumentations.txt
