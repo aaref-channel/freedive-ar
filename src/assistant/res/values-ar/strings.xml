@@ -1,0 +1,19 @@
+<resources>
+    <string name="edit">تعديل</string>
+    <string name="app_name">Freedive Assist</string>
+    <string name="initial_hint">اكتب أو قول «18 في 4» أو «افتح الكاميرا».</string>
+    <string name="guide_ready">Freedive · جاهز</string>
+    <string name="guide_intro">Freedive · جرّب «حوّط على التطبيقات» أو «ارسم موجة».</string>
+    <string name="guide_empty">مفيش عناصر مقروءة على الشاشة. اتأكد من سياق الشاشة أو جرّب تطبيق تاني.</string>
+    <string name="guide_context_off">مشاركة الشاشة مقفولة. جرّب حسابات أو تحويل وحدات.</string>
+    <string name="guide_local_hint">18 في 4</string>
+    <string name="voice_disabled">فعّل «اتكلم» في Freedive الأول، أو اكتب هنا.</string>
+    <string name="guide_help">جرّب «فين Search؟»، «5 ميل كم»، «افتح الكاميرا» أو «مؤقت 5 دقايق».</string>
+    <string name="guide_missing">مفيش مطابقة بالظبط في اللقطة دي.</string>
+    <string name="guide_duplicate">فيه أكتر من مطابقة.</string>
+    <string name="guide_found">لقيتها في اللقطة. دوس إيقاف عشان ترجع للتطبيق.</string>
+    <string name="guide_only">دليل بس. التطبيق ده مفيش فيه فعل مدعوم.</string>
+    <string name="guide_clipped">انزل بالشاشة عشان الاسم يبان كامل، وبعدين اسأل تاني.</string>
+    <string name="guide_no_space">مفيش مساحة كفاية للرسم. جرّب نافذة أكبر.</string>
+    <string name="find">لاقي</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="step_drag">اسحب «%1$s» على «%2$s»</string>
+    <string name="screen_role_drag">بيتسحب</string>
+</resources>

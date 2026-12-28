@@ -1,0 +1,23 @@
+<resources>
+    <string name="pip_display_here_detail">اتفرج على Pip وهو بيستخدم الشاشة دي. المس التطبيق في أي وقت عشان تمسك التحكم.</string>
+    <string name="pip_display_version">Pip محتاج أندرويد 16 أو أحدث عشان يقرا ويشغّل التطبيقات على شاشة محاكاة. تقدر تكمّل على الشاشة دي عادي.</string>
+    <string name="pip_display_detail">كمّل استخدام تليفونك وPip شغال على شاشة أندرويد عايمة. اسحب المعاينة عشان تحركها أو اعمل زووم عشان تغيّر حجمها. فيه تطبيقات ممكن تنقل التركيز أو ترفض تفتح.</string>
+    <string name="pip_display_setup">افصل أي تليفزيون أو كاست. من خيارات المطور اختار «محاكاة شاشات إضافية» واختار شاشة 720p واحدة، وبعدين ارجع هنا. سيب تصحيح USB مقفول.</string>
+    <string name="pip_display_host">Pip بيستخدم شاشة الإيميوليتر التانية. لو فتحت في نافذة لوحدها، صغّرها وPip شغال. اختار «على شاشتي» عشان ترجع.</string>
+    <string name="pip_display_close">اقفل الشاشة</string>
+    <string name="pip_display_cancel">إلغاء</string>
+    <string name="pip_display_remove">من خيارات المطور، دوس «محاكاة شاشات إضافية» واختار «مفيش».</string>
+    <string name="pip_display_setup_hint">دوس «محاكاة شاشات إضافية» واختار شاشة 720p واحدة.</string>
+    <string name="pip_display_settings_missing">افتح الإعدادات ودوّر على «محاكاة شاشات إضافية».</string>
+    <string name="pip_display_ambiguous">Pip محتاج شاشة واحدة مدعومة. افصل الكاست أو الشاشات الخارجية، وبعدين اختار شاشة 720p واحدة من خيارات المطور.</string>
+    <string name="pip_display_options">افتح خيارات المطور</string>
+    <string name="pip_display_use">استخدم %1$s · %2$s</string>
+    <string name="pip_display_reconnect">اختار الشاشة تاني</string>
+    <string name="pip_display_unavailable">اختار شاشة أندرويد محاكاة من «تحكم التليفون» قبل ما تطلب من Pip يشتغل عليها.</string>
+    <string name="pip_display_conflict">التطبيق ده على شاشتك الأساسية. Pip سيبه هناك.</string>
+    <string name="pip_display_declined">أندرويد أو التطبيق رفض الشاشة المنفصلة. اختار «على شاشتي» عشان تجرب هناك.</string>
+    <string name="pip_display_takeover">امسك التحكم</string>
+    <string name="pip_display_open_here">افتح هنا</string>
+    <string name="pip_display_handoff_failed">Pip وقف. افتح التطبيق بنفسك عشان تكمّل هنا.</string>
+    <string name="pip_display_handoff_detail">وقّف Pip وافتح التطبيق على الشاشة دي</string>
+</resources>

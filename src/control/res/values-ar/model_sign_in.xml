@@ -1,0 +1,28 @@
+<resources>
+    <string name="model_ask_named">موديل الأسئلة · %1$s</string>
+    <string name="provider_chatgpt">ChatGPT</string>
+    <string name="sign_in_title">ادخل بحساب</string>
+    <string name="sign_in_chatgpt">كمّل بحساب ChatGPT</string>
+    <string name="sign_in_another">استخدم حساب ChatGPT تاني</string>
+    <string name="sign_in_openrouter">كمّل بحساب OpenRouter</string>
+    <string name="sign_in_waiting">مستني تسجيل الدخول من المتصفح…</string>
+    <string name="sign_in_return">ارجع لـFreedive عشان تخلص الدخول. تقدر تقفل التاب ده.</string>
+    <string name="sign_in_ready">دخلت. اختار موديل تستخدمه في الجلسة دي.</string>
+    <string name="sign_in_again">الصلاحية خلصت أو اترفضت. ادخل تاني أو اختار موديل تاني.</string>
+    <string name="sign_in_limit">وصلت لحد الاستخدام. استنى قبل ما تجرب تاني أو اتأكد من رصيد المزود وحدوده.</string>
+    <string name="sign_in_failed">مقدرتش أخلّص الدخول. اتأكد من المتصفح والنت وجرّب تاني.</string>
+    <string name="sign_in_scope">صلاحية خطة ChatGPT مش ممنوحة. اسمح باستخدام الخطة أو اختار مزود تاني.</string>
+    <string name="sign_in_denied">الدخول اتلغى. الموديل الحالي زي ما هو.</string>
+    <string name="sign_in_timeout">وقت الدخول خلص. جرّب تاني.</string>
+    <string name="sign_in_no_models">مقدرتش أجيب الموديلات. جرّب تاني أو ادخل من جديد.</string>
+    <string name="sign_in_manage">إدارة الاستخدام</string>
+    <string name="sign_in_out">اخرج</string>
+    <string name="sign_in_signed_out">خرجت من ChatGPT في Freedive.</string>
+    <string name="sign_in_revoke_failed">خرجت على التليفون ده. اتأكد من التطبيقات المتوصلة في ChatGPT عشان تتأكد من الإلغاء.</string>
+    <string name="chatgpt_usage">بيستخدم خطة ChatGPT</string>
+    <string name="chatgpt_welcome">الطلبات المؤهلة بتستخدم خطة ChatGPT بتاعتك. تقدر تراجع الحدود وتدير الاستخدام من إعدادات ChatGPT.</string>
+    <string name="openrouter_usage">بيستخدم رصيد OpenRouter بتاعك. دير المفتاح وحد الصرف من OpenRouter.</string>
+    <string name="openrouter_signed_out">المفتاح اتشال من Freedive. تقدر تلغيه من إعدادات OpenRouter.</string>
+    <string name="sign_in_plan">استخدم خطتك للشات. المكالمات المباشرة محتاجة مفتاح API.</string>
+    <string name="sign_in_credits">استخدم الرصيد بمفتاح ساعة واحدة افتراضيًا</string>
+</resources>

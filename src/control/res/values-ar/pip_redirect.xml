@@ -1,0 +1,4 @@
+<resources>
+    <string name="pip_redirect">ابعت طلب جديد ووقّف Pip</string>
+    <string name="pip_display_end">وقّف واقفل الشاشة</string>
+</resources>

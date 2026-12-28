@@ -1,0 +1,26 @@
+<resources>
+    <string name="model_guide_title">دليل الموديلات</string>
+    <string name="model_guide_intro">قارن الموديلات لمهام التليفون</string>
+    <string name="model_guide_selected">الموديل الحالي · %1$s</string>
+    <string name="model_guide_connect">وصّل مزود أو سيرفر محلي</string>
+    <string name="model_guide_current">الموديل الحالي</string>
+    <string name="model_guide_compare">أستخدم أنهي موديل؟</string>
+    <string name="model_guide_first">الاختيار الأول للمهام اللي على كام خطوة</string>
+    <string name="model_guide_multi">مهام كذا خطوة</string>
+    <string name="model_guide_supervised">استخدمه وانت متابع</string>
+    <string name="model_guide_testing">تجارب عامة</string>
+    <string name="model_guide_unrated">من غير تقييم</string>
+    <string name="model_guide_astra">جرّبه للمهام الطويلة. Pip خلّص 3 من 6 تغييرات في تجربة صغيرة.</string>
+    <string name="model_guide_terra">اختيار تاني للمهام الطويلة. Pip خلّص 1 من نفس الـ6 تغييرات.</string>
+    <string name="model_guide_sol">Pip اتنقّل في التطبيقات وعدّل رسمات وحد بيراجع الخطوات.</string>
+    <string name="model_guide_qwen">اتأكد من إعدادك وجرّب تنقّل بسيط. خد بالك في المهام الطويلة.</string>
+    <string name="model_guide_unrated_detail">الدليل عندنا على الموديل ده محدود. جرّب تطلب من Pip يلاقي حاجة على الشاشة واتأكد من الإجابة الأول.</string>
+    <string name="model_guide_evidence">الست مهام بتاعة AndroidWorld استخدمت صور شاشة على نسخة أقدم. اتأكد من النتايج في تطبيقاتك. الأسماء دي أسماء موديلات، والسيرفر ممكن يغيّرها.</string>
+    <string name="model_guide_pair">%1$s · %2$s</string>
+    <string name="model_guide_images">بياخد صور</string>
+    <string name="model_guide_text">نص بس</string>
+    <string name="model_guide_unknown">دعم الصور مش معروف</string>
+    <string name="model_guide_goal">الطلب بس</string>
+    <string name="model_guide_controls">النص والعناصر بتتشارك</string>
+    <string name="model_guide_shared">الصور مفعّلة</string>
+</resources>

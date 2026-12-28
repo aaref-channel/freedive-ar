@@ -1,0 +1,4 @@
+<resources>
+    <string name="pip_receipt_partial">«%1$s» ظهر. بس مقدرتش أتأكد من كل الحقول المحفوظة.</string>
+    <string name="pip_control_update">دوست على «%1$s». الزرار بقى مكتوب عليه «%2$s».</string>
+</resources>

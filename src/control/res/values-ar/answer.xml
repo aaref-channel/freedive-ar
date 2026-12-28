@@ -1,0 +1,18 @@
+<resources>
+    <string name="pip_answer_name" translatable="false">Pip</string>
+    <string name="pip_answer_title">إجابة Pip</string>
+    <string name="pip_answer_move">حرّك إجابة Pip</string>
+    <string name="pip_answer_close">اقفل إجابة Pip</string>
+    <string name="pip_answer_speech">قول الإجابات بالعربي</string>
+    <string name="pip_answer_speech_detail">بيقرا كل إجابة بصوت مصري. كارت الإجابة بيظهر عادي لو الموبايل مش فيه صوت عربي.</string>
+    <string name="pip_follow_up_send">ابعت متابعة</string>
+    <string name="pip_follow_up_expired">المحادثة دي خلصت. اطلب من Pip تاني.</string>
+    <string name="pip_draft_title">مسودة إيميل</string>
+    <string name="pip_draft_move">حرّك مسودة الإيميل</string>
+    <string name="pip_draft_close">ارمي مسودة الإيميل</string>
+    <string name="pip_draft_copy">انسخ المسودة</string>
+    <string name="pip_draft_copied">اتنسخت</string>
+    <string name="pip_draft_copy_failed">مقدرتش أنسخ. جرّب تاني.</string>
+    <string name="pip_draft_open">افتح في الإيميل</string>
+    <string name="pip_draft_open_failed">مفيش تطبيق إيميل فتح. تقدر تنسخ المسودة عادي.</string>
+</resources>
