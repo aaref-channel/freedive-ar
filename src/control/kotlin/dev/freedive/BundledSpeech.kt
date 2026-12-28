@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioManager
 import android.media.AudioTrack
+import android.util.Log
 import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
@@ -86,7 +87,8 @@ internal class BundledArabicSpeech(context: Context) : AnswerSpeech {
         val voice = engine() ?: return null
         val audio = try {
             voice.generate(text.trim().take(LIMIT), 0, 1.0f)
-        } catch (_: Throwable) {
+        } catch (error: Throwable) {
+            Log.e("ArabicBench", "generate failed", error)
             return null
         }
         if (audio.samples.isEmpty()) return null
@@ -169,7 +171,8 @@ internal class BundledArabicSpeech(context: Context) : AnswerSpeech {
                 maxNumSentences = 1
             )
             OfflineTts(app.assets, config).also { engine = it }
-        } catch (_: Throwable) {
+        } catch (error: Throwable) {
+            Log.e("ArabicBench", "voice engine failed", error)
             broken = true
             null
         }

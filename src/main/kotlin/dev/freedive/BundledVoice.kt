@@ -5,6 +5,7 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.speech.SpeechRecognizer
+import android.util.Log
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
@@ -71,7 +72,8 @@ internal object BundledVoice {
                 )
             )
             OfflineRecognizer(context.assets, config).also { recognizer = it }
-        } catch (_: Throwable) {
+        } catch (error: Throwable) {
+            Log.e("ArabicBench", "recogniser failed", error)
             broken = true
             null
         }
@@ -199,7 +201,8 @@ internal class BundledVoiceInput(private val context: Context) : VoiceInput {
         listener.processing()
         val text = try {
             BundledVoice.decode(context, samples.toFloatArray())
-        } catch (_: Throwable) {
+        } catch (error: Throwable) {
+            Log.e("ArabicBench", "decode failed", error)
             listener.error(SpeechRecognizer.ERROR_CLIENT)
             return
         }
